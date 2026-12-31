@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>朋友圈</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="phone" id="phone">
+  <header class="bar" id="bar">
+    <span></span>
+    <b>朋友圈</b>
+    <button type="button" id="compose-btn" aria-label="发动态">📷</button>
+  </header>
+
+  <section class="cover" id="cover">
+    <label class="cover-pick">换封面<input type="file" accept="image/*" id="cover-file" hidden></label>
+    <div class="me"><span id="me-name"></span><i class="av big" id="me-av"></i></div>
+  </section>
+
+  <button type="button" class="newbubble" id="newbubble" hidden></button>
+  <main id="feed"></main>
+  <div class="end">· 演示里的人和事都是编的 ·</div>
+</div>
+
+<!-- ·· 弹出来的 赞 / 评论 -->
+<div class="pop" id="pop" hidden><button type="button" data-act="like"></button><button type="button" data-act="comment">💬 评论</button></div>
+
+<!-- 底部输入条 -->
+<form class="inputbar" id="inputbar" hidden autocomplete="off">
+  <input id="cinput" maxlength="500">
+  <button type="submit">发送</button>
+</form>
+
+<!-- 发动态 -->
+<div class="sheet" id="compose" hidden>
+  <div class="sheet-top"><button type="button" data-close>取消</button><b>发动态</b><button type="button" class="green" id="publish">发表</button></div>
+  <textarea id="ctext" maxlength="1000" placeholder="这一刻的想法…"></textarea>
+  <div class="picks" id="picks"><label class="add">＋<input type="file" accept="image/*" multiple id="pick-file" hidden></label></div>
+</div>
+
+<!-- 新消息 -->
+<div class="sheet" id="notices" hidden>
+  <div class="sheet-top"><button type="button" data-close>‹ 返回</button><b>消息</b><span></span></div>
+  <div id="nlist"></div>
+</div>
+
+<!-- 演示面板 -->
+<button type="button" class="demo-btn" id="demo-btn">⚙︎</button>
+<div class="demo" id="demo" hidden>
+  <div class="demo-mode" id="demo-mode"></div>
+  <button type="button" data-demo="others_post">叫个人发一条</button>
+  <button type="button" data-demo="him_browse">让他刷一下</button>
+  <button type="button" data-demo="him_post">让他发一条</button>
+  <button type="button" data-demo="fast_forward" id="ff">快进</button>
+  <button type="button" class="muted" id="reset">清空重来</button>
+</div>
+
+<div class="viewer" id="viewer" hidden><img alt=""></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
