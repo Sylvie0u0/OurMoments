@@ -11,7 +11,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-os.environ.update(DATA_DIR=tempfile.mkdtemp(), AUTO="0", OPENROUTER_API_KEY="", SPEED="1")
+os.environ.update(DATA_DIR=tempfile.mkdtemp(), AUTO="0", OPENROUTER_API_KEY="", SPEED="1", QUIET="")   # QUIET 关掉：不然 CI 刚好在安静时段跑，别人的动作会被跳过
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import httpx  # noqa: E402
